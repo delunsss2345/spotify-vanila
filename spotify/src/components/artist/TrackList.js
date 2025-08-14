@@ -34,14 +34,25 @@ class TrackList {
 
     const playBtn = document.querySelector(".control-btn.play-btn");
     const playBtnIcon = playBtn.querySelector(".fas");
-    this.playBtnIcon = playBtnIcon;
+    const playerLarge = document.querySelector(".play-btn-large");
 
+    this.playBtnIcon = playBtnIcon;
+    this.playerLargeIcon = playerLarge.querySelector(".fas");
     const prevBtn = document.querySelector(".control-btn.prev-btn");
     const nextBtn = document.querySelector(".control-btn.next-btn");
     const returnBtn = document.querySelector(".control-btn.return-btn");
     const shuffleBtn = document.querySelector(".control-btn.random-btn");
 
     playBtn.onclick = () => {
+      if (this.isPlaying) {
+        this.audio.pause();
+      } else {
+        this.isPlaying = true;
+        this.playCurrentTrack();
+      }
+    };
+
+    playerLarge.onclick = () => {
       if (this.isPlaying) {
         this.audio.pause();
       } else {
@@ -67,12 +78,16 @@ class TrackList {
       this.isPlaying = true;
       this.playBtnIcon.classList.remove("fa-play");
       this.playBtnIcon.classList.add("fa-pause");
+      this.playerLargeIcon.classList.remove("fa-play");
+      this.playerLargeIcon.classList.add("fa-pause");
     };
 
     this.audio.onpause = () => {
       this.isPlaying = false;
       this.playBtnIcon.classList.remove("fa-pause");
       this.playBtnIcon.classList.add("fa-play");
+      this.playerLargeIcon.classList.remove("fa-pause");
+      this.playerLargeIcon.classList.add("fa-play");
     };
 
     this.audio.ontimeupdate = () => {
@@ -209,48 +224,60 @@ class TrackList {
     this.playCurrentTrack();
   }
 
-  createTrackItem(id, number, imageUrl, trackName, plays, duration) {
-    const container = createElement("div", {
+  createTrackItem(
+    id,
+    number,
+    imageUrl,
+    trackName,
+    plays,
+    createTime,
+    duration
+  ) {
+    const container = createElement("tr", {
       className: "track-item",
       attributes: { "data-id": id },
     });
 
     container.appendChild(
-      createElement("div", {
+      createElement("td", {
         className: "track-number",
         textContent: number.toString(),
       })
     );
 
+    const titleTd = createElement("td", { className: "track-title" });
     const imageDiv = createElement("div", { className: "track-image" });
     const img = createElement("img", {
       attributes: { src: imageUrl, alt: trackName },
     });
     imageDiv.appendChild(img);
-    container.appendChild(imageDiv);
+    titleTd.appendChild(imageDiv);
 
     const infoDiv = createElement("div", { className: "track-info" });
     infoDiv.appendChild(
       createElement("div", { className: "track-name", textContent: trackName })
     );
-    container.appendChild(infoDiv);
+    titleTd.appendChild(infoDiv);
+    container.appendChild(titleTd);
 
     container.appendChild(
-      createElement("div", {
+      createElement("td", {
         className: "track-plays",
         textContent: formatNumber(plays),
       })
     );
+
     container.appendChild(
-      createElement("div", {
-        className: "track-duration",
-        textContent: formatDuration(duration),
+      createElement("td", {
+        className: "track-date",
+        textContent: createTime.split("T")[0],
       })
     );
+
     container.appendChild(
-      createElement("button", {
-        className: "track-menu-btn",
-        innerHTML: `<i class="fas fa-ellipsis-h"></i>`,
+      createElement("td", {
+        className: "track-duration",
+        textContent: formatDuration(duration),
       })
     );
 
@@ -266,6 +293,7 @@ class TrackList {
         track.image_url,
         track.title,
         track.play_count,
+        track.created_at,
         track.duration
       );
       this.container.appendChild(trackItem);

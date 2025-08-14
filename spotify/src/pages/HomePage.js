@@ -85,6 +85,10 @@ class HomePage {
     await this.loadArtists(); // Load danh sách arstist
     await this.loadAllPlayList();
     await this.loadPopularTracks(); // Load danh sách nhạc phổ biến
+    
+    this.HomeComponent.setArtistData(this.libraryFull);
+    this.HomeComponent.setPlayListData(this.playlists);
+    this.HomeComponent.setAlbumData(this.popularTracks);
     this.setUpEvent(); // Set event
   }
   renderHomePage(

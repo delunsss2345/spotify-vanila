@@ -123,14 +123,27 @@ class ArtistHero {
     const popularSection = createElement("section", {
       className: "popular-section",
     });
-    const popularTitle = createElement("h2", {
-      className: "section-title",
-      textContent: "Popular",
+    const tableHeader = createElement("table", {
+      className: "song-table",
+      innerHTML: `
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tiêu đề</th>
+        <th>Album</th>
+        <th>Ngày thêm</th>
+        <th>
+          <span class="icon-time">⏱</span>
+        </th>
+      </tr>
+    </thead>
+  `,
     });
-    const trackList = createElement("div", { className: "track-list" });
 
-    popularSection.appendChild(popularTitle);
-    popularSection.appendChild(trackList);
+    const trackList = createElement("tbody", { className: "track-list" });
+
+    popularSection.appendChild(tableHeader);
+    tableHeader.appendChild(trackList);
 
     contentWrapper.appendChild(artistHero);
     contentWrapper.appendChild(artistControls);

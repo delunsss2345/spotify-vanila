@@ -90,6 +90,10 @@
 
 /* Mobile */
 @media (max-width: 767px) {
+  .content-grid.content-show-all {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
   .playlist-image-container {
     width: 100px;
     height: auto;

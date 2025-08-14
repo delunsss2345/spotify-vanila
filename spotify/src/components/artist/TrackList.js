@@ -80,6 +80,14 @@ class TrackList {
       this.playBtnIcon.classList.add("fa-pause");
       this.playerLargeIcon.classList.remove("fa-play");
       this.playerLargeIcon.classList.add("fa-pause");
+
+      const play = document.querySelector(
+        ".track-item.playing .track-play-icon"
+      );
+      if (play) {
+        play.classList.remove("fa-play");
+        play.classList.add("fa-pause");
+      }
     };
 
     this.audio.onpause = () => {
@@ -88,6 +96,14 @@ class TrackList {
       this.playBtnIcon.classList.add("fa-play");
       this.playerLargeIcon.classList.remove("fa-pause");
       this.playerLargeIcon.classList.add("fa-play");
+
+      const play = document.querySelector(
+        ".track-item.playing .track-play-icon"
+      );
+      if (play) {
+        play.classList.add("fa-play");
+        play.classList.remove("fa-pause");
+      }
     };
 
     this.audio.ontimeupdate = () => {
@@ -160,9 +176,24 @@ class TrackList {
       if (!item) return;
 
       const id = item.getAttribute("data-id");
+      if (item.classList.contains("playing")) {
+        console.log(id);
+        item
+          .querySelector(".track-number > .track-play-icon")
+          .classList.add("fa-play");
+        item
+          .querySelector(".track-number > .track-play-icon")
+          .classList.remove("fa-pause");
+        item.classList.remove("playing");
+
+        this.isPlaying = false;
+        this.audio.pause();
+        return;
+      }
       const index = this._tracks.findIndex((t) => t.id === id);
       if (index !== -1) {
         console.log(index);
+        this.currentIdText = id;
         this.currentId = index;
         this.isPlaying = true;
         this.playCurrentTrack();
@@ -184,11 +215,24 @@ class TrackList {
     this.audio.src = track.audio_url;
 
     document.querySelectorAll(".track-item").forEach((el) => {
+      el.querySelector(".track-number > .track-play-icon").classList.add(
+        "fa-play"
+      );
+      el.querySelector(".track-number > .track-play-icon").classList.remove(
+        "fa-pause"
+      );
       el.classList.remove("playing");
     });
     const active = this.container.querySelector(`[data-id='${track.id}']`);
     if (active) {
       active.classList.add("playing");
+      console.log(active);
+      active
+        .querySelector(".track-number .track-play-icon")
+        .classList.remove("fa-play");
+      active
+        .querySelector(".track-number > .track-play-icon")
+        .classList.add("fa-pause");
     }
   }
 
@@ -238,12 +282,18 @@ class TrackList {
       attributes: { "data-id": id },
     });
 
-    container.appendChild(
-      createElement("td", {
-        className: "track-number",
-        textContent: number.toString(),
+    const trackNumber = createElement("td", {
+      className: "track-number",
+      innerHTML: `<p class="track-number-text">${number.toString()}</p>`,
+    });
+
+    trackNumber.appendChild(
+      createElement("i", {
+        className: "track-play-icon fa fa-play",
       })
     );
+
+    container.appendChild(trackNumber);
 
     const titleTd = createElement("td", { className: "track-title" });
     const imageDiv = createElement("div", { className: "track-image" });

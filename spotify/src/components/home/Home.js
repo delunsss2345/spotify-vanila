@@ -161,17 +161,6 @@ class Home {
       playBtn.appendChild(playIcon);
       figure.appendChild(playBtn);
 
-      // Nếu là nghệ sĩ, gắn sự kiện click để mở trang chi tiết nghệ sĩ
-      if (mode === "artist") {
-        figure.onclick = () => {
-          this.handleArtistHome(item.id);
-        };
-      } else if (mode === "playlist") {
-        figure.onclick = () => {
-          this.handlerPlayHome(item.id);
-        };
-      }
-
       //  Tên nghệ sĩ hoặc tên album
       const title = createElement("div", {
         className: "content-title",
@@ -205,6 +194,16 @@ class Home {
       const card = createElement("div", {
         className: "content-card",
       });
+      // Nếu là nghệ sĩ, gắn sự kiện click để mở trang chi tiết nghệ sĩ
+      if (mode === "artist") {
+        card.onclick = () => {
+          this.handleArtistHome(item.id);
+        };
+      } else if (mode === "playlist") {
+        card.onclick = () => {
+          this.handlerPlayHome(item.id);
+        };
+      }
       card.appendChild(figure);
       card.appendChild(info);
 

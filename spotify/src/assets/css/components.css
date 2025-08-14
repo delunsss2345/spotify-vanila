@@ -1358,6 +1358,7 @@
 }
 
 .content-title {
+  width: 150px;
   font-size: 16px;
   font-weight: 600;
   color: #fff;
@@ -1865,11 +1866,39 @@
 }
 
 .track-number {
+  position: relative;
   width: 40px;
   text-align: center;
   color: rgba(255, 255, 255, 0.6);
 }
-
+.track-play-icon {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  color: white;
+}
+.track-item:hover .track-number-text {
+  opacity: 0;
+  visibility: hidden;
+}
+.track-item:hover .track-play-icon {
+  opacity: 1;
+  visibility: visible;
+}
+.track-item.playing {
+  .track-number-text {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .track-play-icon {
+    opacity: 1;
+    visibility: visible;
+  }
+}
 .track-title {
   display: flex;
   align-items: center;

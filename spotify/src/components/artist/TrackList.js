@@ -177,7 +177,6 @@ class TrackList {
 
       const id = item.getAttribute("data-id");
       if (item.classList.contains("playing")) {
-        console.log(id);
         item
           .querySelector(".track-number > .track-play-icon")
           .classList.add("fa-play");
@@ -226,7 +225,6 @@ class TrackList {
     const active = this.container.querySelector(`[data-id='${track.id}']`);
     if (active) {
       active.classList.add("playing");
-      console.log(active);
       active
         .querySelector(".track-number .track-play-icon")
         .classList.remove("fa-play");

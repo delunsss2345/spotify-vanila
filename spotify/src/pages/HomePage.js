@@ -85,7 +85,7 @@ class HomePage {
     await this.loadArtists(); // Load danh sách arstist
     await this.loadAllPlayList();
     await this.loadPopularTracks(); // Load danh sách nhạc phổ biến
-    
+
     this.HomeComponent.setArtistData(this.libraryFull);
     this.HomeComponent.setPlayListData(this.playlists);
     this.HomeComponent.setAlbumData(this.popularTracks);
@@ -218,8 +218,8 @@ class HomePage {
       this.renderLibrary([]);
     });
 
-    document.addEventListener("loginChanged", (e) => {
-      this.init();
+    document.addEventListener("loginChanged", async (e) => {
+      await this.loadArtists();
     });
 
     // 2 hàm bắt sụ kiện thay đổi khung nhìn và sắp xếp

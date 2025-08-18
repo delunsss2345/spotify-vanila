@@ -212,14 +212,12 @@ class HomePage {
 
     document.addEventListener("logoutChanged", (e) => {
       this.library = [];
-      this.libraryFull = [];
-      this.playlists = [];
       this.libraryDataMyPlayList = [];
       this.renderLibrary([]);
     });
 
     document.addEventListener("loginChanged", async (e) => {
-      await this.loadArtists();
+      window.location.reload();
     });
 
     // 2 hàm bắt sụ kiện thay đổi khung nhìn và sắp xếp

@@ -18,8 +18,10 @@ class ContextMenu {
   }
 
   async initFollowing() {
-    const response = await UserService.getFollowing(this.accessToken);
-    this.myPlaylistFollowing = response.data.playlists;
+    try {
+      const response = await UserService.getFollowing(this.accessToken);
+      this.myPlaylistFollowing = response.data.playlists;
+    } catch (err) {}
   }
 
   async createContextMenu() {
@@ -28,7 +30,6 @@ class ContextMenu {
     document.body.appendChild(this.menu);
 
     await this.initFollowing(); // Gọi sau khi accessToken đã có
-    console.log(this.myPlaylistFollowing);
 
     // Gắn sự kiện click menu 1 lần duy nhất
     this.menu.addEventListener("click", async (e) => {

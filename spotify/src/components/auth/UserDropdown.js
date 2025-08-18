@@ -57,6 +57,7 @@ class UserDropdown {
   handleLogout() {
     this.closeDropdown();
     this.authService.logout();
+    document.querySelector(".home-btn").click();
     this.authButtons = new AuthButton(this.headerAction, false);
     this.authButtons.render();
   }

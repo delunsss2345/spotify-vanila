@@ -44,9 +44,7 @@ class HttpRequest {
         };
       }
       return await res.json();
-    } catch (error) {
-      throw error;
-    }
+    } catch (error) {}
   }
 
   async get(path, accessToken = null) {
@@ -67,7 +65,6 @@ class HttpRequest {
     try {
       const data = await this._fetchApi(path, "POST", body, accessToken);
 
-      console.log(data);
       // Kiếm tra nếu là error thì trả ngay success false đã trả về từ res ok
       if (!data.success && data.errorBody) {
         return data;
@@ -108,7 +105,6 @@ class HttpRequest {
   async del(path, body, accessToken) {
     try {
       const data = await this._fetchApi(path, "DELETE", body, accessToken);
-      console.log(data);
       if (!data.success && data.errorBody) {
         return data;
       }

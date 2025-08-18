@@ -30,16 +30,20 @@ class Playlist {
 
   async init() {
     this.setUpFollowing();
-    const response = await PlayListService.getMyPlayList(this.accessToken);
-    this.myPlayList = response.data.playlists.map((playlist) => playlist.id);
+    try {
+      const response = await PlayListService.getMyPlayList(this.accessToken);
+      this.myPlayList = response.data.playlists.map((playlist) => playlist.id);
+    } catch (err) {}
   }
   // Hàm khởi tạo danh sách đã follow, vì khi theo dõi, nếu không tạo lại hàm này
   // sẽ khiến playlist mới được thêm vào nav nhưng không hiện theo dõi
   async setUpFollowing(accessToken) {
-    const response = await PlayListService.getAllPlayListFollow(
-      accessToken || this.accessToken
-    );
-    this.playListFollowing = response.data.playlists;
+    try {
+      const response = await PlayListService.getAllPlayListFollow(
+        accessToken || this.accessToken
+      );
+      this.playListFollowing = response.data.playlists;
+    } catch (error) {}
   }
 
   createPlaylistPage(imageUrl, playlistName, id = null) {

@@ -1,3 +1,4 @@
+import { dispatchEventLogin } from "../../utils/helpers.js";
 import HttpRequest from "./HttpRequest.js";
 
 class AuthService {
@@ -100,7 +101,7 @@ class AuthService {
         this.userNameSignUpField
       )
     ) {
-      console.log(response);
+      dispatchEventLogin(response.data);
       const { access_token } = response.data;
       const user = response.data.user;
 
@@ -130,6 +131,7 @@ class AuthService {
           this.passwordLoginField
         )
       ) {
+        dispatchEventLogin(response.data);
         const { access_token } = response.data;
         const user = response.data.user;
         this._authUser = user;

@@ -209,3 +209,11 @@ export async function handleSelect(
     console.error(`Lỗi lấy ${mode} details`, error);
   }
 }
+
+export function dispatchEventLogin(result) {
+  document.dispatchEvent(
+    new CustomEvent("loginChanged", {
+      detail: result,
+    })
+  );
+}

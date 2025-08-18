@@ -15,8 +15,8 @@ class AuthModal {
     this.modalClose = document.getElementById("modalClose");
     this.signupForm = document.getElementById("signupForm");
     this.loginForm = document.getElementById("loginForm");
-    this.showLoginBtn = document.querySelector(".auth-btn.login-btn");
-    this.showSignupBtn = document.querySelector(".auth-btn.signup-btn");
+    this.showLoginBtn = document.querySelector(".auth-link#showLogin");
+    this.showSignupBtn = document.querySelector(".auth-link#showSignup");
     this.modalContainer = document.querySelector(".modal-container");
     this.overLay = document.querySelector(".modal-overlay");
 
@@ -92,7 +92,6 @@ class AuthModal {
         // Render nút user đã đăng nhập
         this.authButtons = new AuthButton(this.headerAction, true);
         this.authButtons.render();
-        document.dispatchEvent(new CustomEvent("loginChanged"));
       }
     };
 
@@ -105,8 +104,6 @@ class AuthModal {
         email: this.emailLoginField.value.trim(),
         password: this.passwordLoginField.value.trim(),
       };
-
-      console.log(data); // debug: log dữ liệu login
 
       // Gửi dữ liệu đến API đăng nhập
       const result = await this.authService.loginUser(data);
@@ -127,7 +124,6 @@ class AuthModal {
         // Render lại header với nút user đã login
         this.authButtons = new AuthButton(this.headerAction, true);
         this.authButtons.render();
-        document.dispatchEvent(new CustomEvent("loginChanged"));
       }
     };
 
@@ -167,6 +163,13 @@ class AuthModal {
         );
       }
     });
+
+    this.showLoginBtn.onclick = () => {
+      this.showLoginForm();
+    };
+    this.showSignupBtn.onclick = () => {
+      this.showSignupForm();
+    };
   }
 
   showSignupForm() {

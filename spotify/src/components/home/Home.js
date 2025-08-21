@@ -1,5 +1,6 @@
 import ArtistService from "../../services/api/ArtistService.js";
 import PlayListService from "../../services/api/PlayListService.js";
+import { formatTime } from "../../utils/formatters.js";
 import { createElement } from "../../utils/helpers.js";
 import ArtistHero from "../artist/ArtistHero.js";
 import Playlist from "../playlist/PLayList.js";
@@ -20,6 +21,102 @@ class Home {
 
   setPlayListData(data) {
     this.playListData = data;
+  }
+  setupPlayer(album) {
+    if (
+      !this.controlPlayIcon ||
+      !this.progress ||
+      !this.currentTimeEl ||
+      !this.durationTimeEl ||
+      !this.audio
+    ) {
+      this.audio = document.querySelector("#audioPlay");
+      const playBtnCt = document.querySelector(".control-btn.play-btn");
+      this.controlPlayIcon = document.querySelector(
+        ".control-btn.play-btn.tooltip i"
+      );
+      this.progress = document.querySelector(".progress-bar");
+      this.currentTimeEl = document.querySelector(".current-time");
+      this.durationTimeEl = document.querySelector(".duration-time");
+
+      playBtnCt.onclick = () => {
+        if (this.isPlaying) {
+          this.audio.pause();
+        } else {
+          this.isPlaying = true;
+          this.audio.play();
+        }
+      };
+      this.audio.onplay = () => {
+        this.controlPlayIcon.className = "fas fa-pause";
+        this.playIcon.className = "fas fa-pause";
+      };
+      this.audio.onpause = () => {
+        this.isPlaying = false;
+        this.controlPlayIcon.className = "fas fa-play";
+        this.playIcon.className = "fas fa-play";
+      };
+      this.audio.ontimeupdate = () => {
+        if (this.progress.seeking) return;
+        const percent =
+          (this.audio.currentTime / this.audio.duration) * 100 || 0;
+        this.progress.value = percent || 0;
+        if (this.currentTimeEl) {
+          this.currentTimeEl.textContent = formatTime(percent);
+        }
+      };
+
+      this.progress.onmousedown = () => {
+        this.progress.seeking = true;
+      };
+
+      this.progress.onmouseup = () => {
+        const percent = +this.progress.value;
+        this.audio.currentTime = (this.audio.duration / 100) * percent;
+        this.progress.seeking = false;
+      };
+      this.audio.onloadeddata = () => {
+        if (this.durationTimeEl) {
+          this.durationTimeEl.textContent = formatTime(
+            Math.floor(this.audio.duration)
+          );
+        }
+      };
+      this.audio.onended = () => {
+        this.audio.currentTime = 0;
+        return;
+      };
+    }
+
+    const playerLeft = document.querySelector(".player-left");
+    const title = document.querySelector(".player-title");
+    const artist = document.querySelector(".player-artist");
+
+    const oldImage = playerLeft.querySelector(".player-image");
+    if (oldImage) oldImage.remove();
+
+    const image = createElement("img", {
+      className: "player-image",
+      attributes: {
+        src: album.image_url
+          ? `${album.image_url}?height=56&width=56`
+          : "placeholder.svg?height=56&width=56",
+        alt: album.title || "Unknown album",
+      },
+    });
+
+    playerLeft.prepend(image);
+
+    if (title) title.textContent = album.title || "Unknown title";
+    if (artist) artist.textContent = album.artist_name || "Unknown artist";
+
+    let audio = document.querySelector("#audioPlay");
+    if (album.audio_url) {
+      audio.src = album.audio_url;
+      audio.play();
+    } else {
+      console.warn("Album này không có audio_url để phát");
+    }
   }
 
   constructor(container) {
@@ -119,7 +216,7 @@ class Home {
           item.image_url === "https://example.com/playlist-cover.jpg"
         ) {
           img = createElement("div", {
-            className: "album-img playlist-cover play-list-image",
+            className: " playlist-cover play-list-image",
           });
 
           // Icon trái tim ở giữa ảnh
@@ -153,6 +250,35 @@ class Home {
       const figure = createElement("figure", {
         className: "content-img",
       });
+
+      if (img.closest(".album-img")) {
+        figure.onclick = () => {
+          if (!this.isPlaying) {
+            this.isPlaying = true;
+          }
+          document.querySelectorAll(".play-btn-home i").forEach((icon) => {
+            icon.className = "fas fa-play";
+          });
+          if (!this.audio || !this.audio.src.includes(item.audio_url)) {
+            this.setupPlayer(item);
+
+            this.playIcon = playIcon;
+            playIcon.className = "fas fa-pause";
+            this.controlPlayIcon.className = "fas fa-pause";
+          } else {
+            if (!this.audio.paused) {
+              this.audio.pause();
+              playIcon.className = "fas fa-play";
+              this.controlPlayIcon.className = "fas fa-play";
+            } else {
+              this.audio.play();
+              playIcon.className = "fas fa-pause";
+              this.controlPlayIcon.className = "fas fa-pause";
+            }
+          }
+        };
+      }
+
       figure.appendChild(img);
       const playBtn = createElement("button", {
         className: "play-btn-large play-btn-home",
